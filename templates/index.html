@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anti-Money Laundering Detection System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-shield-alt"></i> AML Guard
+        </div>
+        <nav>
+            <a href="#">Dashboard</a>
+            <a href="#">Reports</a>
+            <a href="#">Settings</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1>Hybrid Money Laundering Detection</h1>
+            <p>Advanced AI-driven analysis for secure banking transactions.</p>
+        </div>
+
+        <div class="dashboard-container">
+            <!-- Upload Section -->
+            <div class="card upload-card">
+                <h2><i class="fas fa-file-upload"></i> Analyze Transaction Batch</h2>
+                <p>Upload a CSV file containing transaction logs (PaySim format).</p>
+
+                <div class="drop-zone" id="drop-zone">
+                    <span class="drop-text">Drag & Drop or Click to Upload CSV</span>
+                    <input type="file" id="file-input" accept=".csv" hidden>
+                </div>
+
+                <button id="analyze-btn" class="btn-primary" disabled>Analyze File</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <h3>Total Processed</h3>
+                    <div class="value" id="total-count">0</div>
+                </div>
+                <div class="stat-card danger">
+                    <h3>Flagged Suspicious</h3>
+                    <div class="value" id="flagged-count">0</div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card results-card">
+                <h2><i class="fas fa-exclamation-triangle"></i> Flagged for Investigation</h2>
+                <div class="table-container">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>Orig Name</th>
+                                <th>Dest Name</th>
+                                <th>Location</th>
+                                <th>Amount</th>
+                                <th>Confidence</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be injected here -->
+                            <tr class="empty-row">
+                                <td colspan="6">No flagged transactions yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                </div>
+                <!-- Pagination Controls -->
+                <div class="pagination-controls" id="pagination-controls" style="display:none; margin-top: 15px; display: flex; justify-content: center; gap: 15px; align-items: center;">
+                    <button class="btn-secondary" id="prev-btn" disabled>Previous</button>
+                    <span id="page-info">Page 1</span>
+                    <button class="btn-secondary" id="next-btn" disabled>Next</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/static/script.js?v=2"></script>
+</body>
+
+</html>
